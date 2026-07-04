@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg-sidebar: #171717;
+  --bg-main: #212121;
+  --bg-input: #2f2f2f;
+  --bg-hover: #2f2f2f;
+  --text-primary: #ececec;
+  --text-secondary: #b4b4b4;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --accent-color: #10a37f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+.panel {
+  max-width: 700px;
+  margin: 120px auto;
+  text-align: center;
+  color: white;
+}
+
+.panel h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.panel p {
+  color: #9ca3af;
+  margin-bottom: 25px;
+}
+.image-panel {
+  max-width: 700px;
+  margin: 80px auto;
+  text-align: center;
+  color: white;
+}
+
+.image-panel h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.image-panel p {
+  color: #9ca3af;
+  margin-bottom: 25px;
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 350px;
+  margin: 25px auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.image-panel textarea {
+  width: 100%;
+  min-height: 120px;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #374151;
+  background: #111827;
+  color: white;
+  resize: vertical;
+}
+
+.image-panel button {
+  margin-top: 18px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.image-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.analyze-btn {
+  margin-top: 18px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #020617;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.image-answer {
+  margin-top: 25px;
+  background: #111827;
+  border: 1px solid #374151;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.image-answer h3 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.image-answer p {
+  white-space: pre-line;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* App Layout */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Main Chat Area */
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+@media (max-width: 768px) {
+  .app {
+    display: flex;
+    width: 100%;
+  }
+
+  .chat {
+    width: 100%;
+    margin-left: 0;
+  }
+}

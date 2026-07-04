@@ -1,0 +1,73 @@
+.container {
+    min-height: 100vh;
+    background: #202123;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .card {
+    width: 400px;
+    background: #343541;
+    padding: 40px;
+    border-radius: 16px;
+  }
+  
+  .title {
+    color: white;
+    text-align: center;
+  }
+  
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .input {
+    padding: 12px;
+    border-radius: 8px;
+  }
+  
+  .button {
+    padding: 12px;
+    background: #10a37f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+  }
+  .link {
+    color: #10a37f;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  
+  .link:hover {
+    color: #ace5a5;
+    text-decoration: underline;
+  }
+  .passwordWrapper {
+    position: relative;
+    width: 100%;
+  }
+  
+  .passwordWrapper .input {
+    width: 100%;
+    padding-right: 45px;
+  }
+  
+  .eyeBtn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  
+    background: transparent;
+    border: none;
+    color: #777;
+    cursor: pointer;
+  }
+  
+  .eyeBtn:hover {
+    color: #10a37f;
+  }
