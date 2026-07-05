@@ -2,7 +2,7 @@
 import axios from "axios";
 // without axios frontend cannot easily communicate with backend. helps frontend send request(get,post,put,delete) to Backend apis.
 
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://chatgpt-clone-lemma.onrender.com/api";
 
 export const sendMessage = async (question) => {
   //Creates a reusable async function named:sendMessage It accepts:question as parameter

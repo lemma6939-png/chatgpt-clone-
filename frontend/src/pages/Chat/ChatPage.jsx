@@ -14,7 +14,7 @@ import ResearchPage from "../Research/ResearchPage";
 import CodexPage from "../Codex/CodexPage";
 import ProjectsPage from "../Projects/ProjectsPage";
 
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://chatgpt-clone-lemma.onrender.com/api";
 
 export default function ChatPage() {
   const token = localStorage.getItem("token");

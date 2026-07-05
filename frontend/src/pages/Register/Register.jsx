@@ -4,7 +4,7 @@ import axios from "axios";
 import styles from "./Register.module.css";
 import { Eye, EyeOff } from "lucide-react";
 
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://chatgpt-clone-lemma.onrender.com/api";
 
 export default function Register() {
   const navigate = useNavigate();
