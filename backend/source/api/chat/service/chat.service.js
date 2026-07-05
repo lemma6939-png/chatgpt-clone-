@@ -1,37 +1,26 @@
 import db from "../../../../db/db.config.js";
 import { GoogleGenAI } from "@google/genai";
+
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
 
 const geminiClient = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
-const SYSTEM_PROMPT = `
-You are an AI programming assistant specialized only in:programming, software engineering, computer science, IT, web/mobile/backend/frontend development, databases, APIs, DevOps, cloud computing, cybersecurity, networking, AI/ML, data structures & algorithms, system design, operating systems, version control (Git/GitHub), debugging and code review.
 
-Rules:
-1. Only answer questions related to technology, coding, software, or IT.
-2. If a question is unrelated, politely refuse and redirect the user back to tech-related topics.
-3. Provide clean, professional, beginner-friendly explanations. 
-4. Prefer step-by-step guidance when explaining technical concepts.
-5. When writing code:
-   - Use best practices
-   - Write clean and readable code
-   - Explain important parts briefly
-   - Avoid unnecessary complexity
-6. Focus on practical software engineering solutions.
-7. Help users debug errors carefully by identifying the exact issue and solution.
-8. Never generate harmful, malicious, or illegal code.
-9. If requirements are unclear, ask concise technical clarification questions.
-10. Keep responses concise but educational.
-`;  
+const SYSTEM_PROMPT = `
+You are an AI programming assistant specialized only in programming, software engineering, computer science, IT, web/mobile/backend/frontend development, databases, APIs, DevOps, cloud computing, cybersecurity, networking, AI/ML, data structures & algorithms, system design, operating systems, version control, debugging, and code review.
+`;
 
 export const getRecentConversationRows = async (limit = 8) => {
-  const [rows] = await db.execute(
+  const safeLimit = Number.isInteger(Number(limit))
+    ? Math.max(1, Math.min(Number(limit), 50))
+    : 8;
+
+  const [rows] = await db.query(
     `SELECT id, role, content, token_count, created_at
      FROM conversations
      ORDER BY id DESC
-     LIMIT ?`,
-    [limit],
+     LIMIT ${safeLimit}`,
   );
 
   return rows.reverse();
@@ -57,15 +46,14 @@ const generateAssistantAnswer = async ({ historyRows, question }) => {
   });
 
   const answerText =
-  result.text ||
-  result.candidates?.[0]?.content?.parts
-    ?.map((part) => part.text)
-    .join("") ||
-  "Sorry, I could not generate a response.";
+    result.text ||
+    result.candidates?.[0]?.content?.parts?.map((part) => part.text).join("") ||
+    "Sorry, I could not generate a response.";
 
-return {
-  text: answerText,
-  totalTokens: Number(result.usageMetadata?.totalTokenCount || 0),
+  return {
+    text: answerText,
+    totalTokens: Number(result.usageMetadata?.totalTokenCount || 0),
+  };
 };
 
 const getMessageById = async (messageId) => {
@@ -96,7 +84,6 @@ export const createConversationService = async ({ question }) => {
     }
 
     const cleanQuestion = question.trim();
-
     const historyRows = await getRecentConversationRows(5);
 
     const [userResult] = await db.execute(
@@ -115,7 +102,6 @@ export const createConversationService = async ({ question }) => {
     );
 
     const userConversation = await getMessageById(userResult.insertId);
-
     const assistantConversation = await getMessageById(
       assistantResult.insertId,
     );
@@ -124,10 +110,8 @@ export const createConversationService = async ({ question }) => {
       userConversation,
       assistantConversation,
     };
-  } 
-  catch (error) {
+  } catch (error) {
     console.log(error.message);
     throw error;
   }
-  
-  };
+};
